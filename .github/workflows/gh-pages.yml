@@ -56,10 +56,11 @@ jobs:
           HUGO_ENVIRONMENT: production
           TZ: America/Los_Angeles
         run: |
+          rm -rf public
           hugo \
             --gc \
             --minify \
-            --baseURL "${{ steps.pages.outputs.base_url }}/"          
+            --baseURL "https://snorkeler-realm.xyz/"          
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
